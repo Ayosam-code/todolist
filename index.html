@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Game Collection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="menu">
+    <h1>🎮 Mini Game Collection</h1>
+    <input type="text" id="playerName" placeholder="Enter your name">
+    <button onclick="saveName()">Save Name</button>
+    <p id="welcome"></p>
+
+    <a href="snake.html" class="btn">🐍 Play Snake</a>
+    <a href="tictactoe.html" class="btn">❌⭕ Play Tic-Tac-Toe</a>
+    <a href="rps.html" class="btn">✊🖐️✌️ Play Rock-Paper-Scissors</a>
+  </div>
+
+  <script>
+    function saveName() {
+      const name = document.getElementById("playerName").value;
+      if (name.trim() !== "") {
+        localStorage.setItem("playerName", name);
+        document.getElementById("welcome").innerText = `Welcome, ${name}!`;
+      }
+    }
+
+    // Show saved name if exists
+    window.onload = () => {
+      const saved = localStorage.getItem("playerName");
+      if (saved) {
+        document.getElementById("welcome").innerText = `Welcome back, ${saved}!`;
+      }
+    };
+  </script>
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<button id="toggleMusic" class="btn">🔊 Play/Pause Music</button>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  const toggleBtn = document.getElementById("toggleMusic");
+
+  toggleBtn.addEventListener("click", () => {
+    if (music.paused) {
+      music.play();
+      toggleBtn.innerText = "🔈 Pause Music";
+    } else {
+      music.pause();
+      toggleBtn.innerText = "🔊 Play Music";
+    }
+  });
+</script>
+
+</body>
+</html>
